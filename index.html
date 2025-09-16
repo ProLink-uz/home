@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProLink - Dasturiy Ta'minot Yaratuvchilar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: row;
+        }
+        
+        /* Sidebar with phone */
+        .sidebar {
+            width: 35%;
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phone-container {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            perspective: 1000px;
+        }
+        
+        .phone {
+            width: 100%;
+            height: 100%;
+            background: #222;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .phone-screen {
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            right: 15px;
+            bottom: 20px;
+            background: linear-gradient(45deg, #8e44ad, #3498db);
+            border-radius: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .prolink-logo {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .prolink-logo span {
+            color: #ffdd59;
+        }
+        
+        .phone-notch {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 25px;
+            background: #222;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+        }
+        
+        .phone-buttons {
+            position: absolute;
+            left: -5px;
+            top: 150px;
+            height: 40px;
+            width: 5px;
+            background: #444;
+            border-radius: 2px 0 0 2px;
+        }
+        
+        .phone-buttons::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 80px;
+            height: 30px;
+            width: 5px;
+            background: #444;
+            border-radius: 2px 0 0 2px;
+        }
+        
+        .phone-buttons::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 140px;
+            height: 30px;
+            width: 5px;
+            background: #444;
+            border-radius: 2px 0 0 2px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate3d(0.2, 1, 0.1, 5deg); }
+            50% { transform: translateY(-15px) rotate3d(0.2, 1, 0.1, -5deg); }
+        }
+        
+        .company-info {
+            margin-top: 40px;
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        .company-info h2 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: #ffdd59;
+        }
+        
+        .company-info p {
+            margin: 5px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        /* Main content */
+        .main-content {
+            width: 65%;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4a69bd;
+        }
+        
+        .logo span {
+            color: #8e44ad;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4a69bd;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: left;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: calc(50% - 20px);
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 40px;
+            color: #4a69bd;
+            margin-bottom: 15px;
+        }
+        
+        .employees-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-size: 32px;
+        }
+        
+        .employees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .employee-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .employee-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .employee-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #3498db, #8e44ad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 70px;
+        }
+        
+        .employee-info {
+            padding: 20px;
+        }
+        
+        .employee-info h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .employee-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .employee-skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .skill {
+            background: #4a69bd;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        /* Footer with contact info */
+        .footer-contact {
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: auto;
+            border-radius: 10px;
+        }
+        
+        .footer-contact h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        
+        .footer-contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 200px;
+        }
+        
+        .contact-item i {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #ffdd59;
+        }
+        
+        .contact-item p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        
+        /* Mobile adaptation */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-content {
+                width: 100%;
+            }
+            
+            .sidebar {
+                padding: 40px 20px;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .phone-container {
+                width: 250px;
+                height: 500px;
+                margin-right: 20px;
+            }
+            
+            .company-info {
+                margin-top: 0;
+                text-align: left;
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                flex-direction: column;
+            }
+            
+            .phone-container {
+                margin-right: 0;
+                margin-bottom: 20px;
+                width: 220px;
+                height: 440px;
+            }
+            
+            .company-info {
+                text-align: center;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .feature {
+                width: 100%;
+            }
+            
+            .employees-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .footer-contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .phone-container {
+                width: 180px;
+                height: 360px;
+            }
+            
+            .phone-screen {
+                padding: 10px;
+            }
+            
+            .prolink-logo {
+                font-size: 24px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .employees-section h2 {
+                font-size: 26px;
+            }
+        }
+        
+        .mobile-phone {
+            display: none;
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar .phone-container {
+                display: none;
+            }
+            
+            .mobile-phone {
+                display: block;
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 80px;
+                height: 160px;
+                z-index: 100;
+                animation: mobile-float 3s ease-in-out infinite;
+            }
+            
+            .mobile-phone .phone {
+                width: 100%;
+                height: 100%;
+                border-radius: 15px;
+            }
+            
+            .mobile-phone .phone-screen {
+                top: 5px;
+                left: 4px;
+                right: 4px;
+                bottom: 5px;
+                border-radius: 12px;
+                padding: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .mobile-phone .prolink-logo {
+                font-size: 14px;
+            }
+            
+            .mobile-phone .phone-notch {
+                display: none;
+            }
+            
+            .mobile-phone .phone-buttons {
+                display: none;
+            }
+            
+            @keyframes mobile-float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="phone-container">
+                <div class="phone">
+                    <div class="phone-notch"></div>
+                    <div class="phone-buttons"></div>
+                    <div class="phone-screen">
+                        <div class="prolink-logo">Pro<span>Link</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="company-info">
+                <h2>ProLink Haqida</h2>
+                <p>Biz eng yangi texnologiyalar yordamida innovatsion mobil va veb ilovalarni ishlab chiqamiz. Bizning jamoa mijozlarimizga eng yuqori sifatli mahsulotlarni taqdim etish uchun doimo yangi usullarni qidiradi.</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <header>
+                <div class="logo">Pro<span>Link</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Bosh Sahifa</a></li>
+                        <li><a href="#">Xizmatlar</a></li>
+                        <li><a href="#">Loyihalar</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </header>
+            
+            <section class="hero">
+                <h1>Dasturiy Ta'minot Yaratuvchi Professional Jamoa</h1>
+                <p>ProLink - bu innovatsion g'oyalarni yuqori sifatli dasturiy mahsulotlarga aylantirishga ixtiros professional dasturchilar jamoasi. Biz 10 yildan ortiq tajribaga egamiz va turli sohalar uchun zamonaviy yechimlar yaratamiz.</p>
+                
+                <p>Bizning asosiy maqsadimiz - mijozlarimizning ehtiyojlariga mos keladigan, foydalanish uchun qulay va texnologik jihatdan mukammal dasturiy mahsulotlarni ishlab chiqish. Biz har bir loyihaga individual yondashamiz va eng zamonaviy texnologiyalardan foydalanamiz.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-code"></i>
+                        <h3>Zamonaviy Texnologiyalar</h3>
+                        <p>Eng so'ngi dasturlash tillari va frameworklardan foydalanish</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobil Ilovalar</h3>
+                        <p>iOS va Android platformalari uchun native va hybrid ilovalar</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>Dizayn Yechimlari</h3>
+                        <p>Zamonaviy va foydalanuvchilar uchun qulay interfeyslar</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-server"></i>
+                        <h3>Backend Xizmatlar</h3>
+                        <p>Ishonchli va masshtablanuvchi server yechimlari</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="employees-section">
+                <h2>Bizning Jamoa</h2>
+                <div class="employees-grid">
+                    <div class="employee-card">
+                        <div class="employee-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Azizbek Ismoilov</h3>
+                            <p>Bosh Dasturchi</p>
+                            <div class="employee-skills">
+                                <span class="skill">JavaScript</span>
+                                <span class="skill">React</span>
+                                <span class="skill">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-card">
+                        <div class="employee-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Dilnoza Xasanova</h3>
+                            <p>UI/UX Dizayner</p>
+                            <div class="employee-skills">
+                                <span class="skill">Figma</span>
+                                <span class="skill">Photoshop</span>
+                                <span class="skill">Illustrator</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-card">
+                        <div class="employee-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Javohir Sultonov</h3>
+                            <p>iOS Dasturchi</p>
+                            <div class="employee-skills">
+                                <span class="skill">Swift</span>
+                                <span class="skill">Objective-C</span>
+                                <span class="skill">Xcode</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="employee-card">
+                        <div class="employee-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="employee-info">
+                            <h3>Sevara Qodirova</h3>
+                            <p>Android Dasturchi</p>
+                            <div class="employee-skills">
+                                <span class="skill">Kotlin</span>
+                                <span class="skill">Java</span>
+                                <span class="skill">Android Studio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="footer-contact">
+                <h2>Biz bilan bog'laning</h2>
+                <div class="footer-contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>@prolink_uz</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@prolink.uz</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Toshkent, Uzbekistan</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="mobile-phone">
+        <div class="phone">
+            <div class="phone-screen">
+                <div class="prolink-logo">Pro<span>Link</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple animation for page elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const employeeCards = document.querySelectorAll('.employee-card');
+            const features = document.querySelectorAll('.feature');
+            const contactItems = document.querySelectorAll('.contact-item');
+            
+            employeeCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 + (index * 100));
+            });
+            
+            features.forEach((feature, index) => {
+                feature.style.opacity = '0';
+                feature.style.transform = 'translateX(-20px)';
+                feature.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateX(0)';
+                }, 300 + (index * 150));
+            });
+            
+            contactItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 400 + (index * 150));
+            });
+        });
+    </script>
+</body>
+</html>
